@@ -1,0 +1,22 @@
+# Dockerfile.tests - Environment for reproducing test suite (issue #2453)
+FROM python:3.7-slim
+
+WORKDIR /work
+
+# System dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc git libc6-dev libssl-dev libgmp-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+# Copy codebase
+COPY . /work
+
+# Install vyper with test dependencies
+RUN pip install --upgrade pip && \
+    pip install tox && \
+    pip install ".[test]"
+
+# Default tox environment (matches CI)
+ENV TOXENV=py37-core
+
+CMD ["bash", "-lc", "tox -r"]

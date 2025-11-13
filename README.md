@@ -51,3 +51,13 @@ python setup.py test
 * Add PRs if you discover a solution to an existing issue
 * For further discussions and questions, post in [Discussions](https://github.com/vyperlang/vyper/discussions) or talk to us on [Discord](https://discord.gg/abJEARdx3Q)
 * For more information, see [Contributing](http://vyper.readthedocs.io/en/latest/contributing.html)
+
+## Running the test suite in Docker (issue #2453)
+
+A reproducible environment for running the Vyper test suite has been added in `Dockerfile.tests`.
+
+Build the image:
+
+```bash
+docker build -t vyper-tests -f Dockerfile.tests .
+
